@@ -8,6 +8,8 @@ Reproducible ET datasets, framework-specific models, quantitative evaluation, un
 
 ## Component boundary
 
+Own learning experiments for ET network data, using independently defined instrument/source/background simulations and GW-ML-DL evaluation contracts.
+
 The implementation owns domain interfaces and scientific validation. Data formats may vary by workload but shared schema versions, units, axes and provenance remain explicit. Native implementations use stable data interfaces and are independently validated. Release dependencies are versioned only when compatible artifacts exist; the initial integration contracts do not imply that dependencies have already been released.
 
 ## Dependencies

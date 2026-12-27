@@ -9,3 +9,14 @@
 - [ ] **EML-07 - Evaluate ML/DL framework implementations**: Compare independently implemented PyTorch, JAX, TensorFlow and scikit-learn approaches using common dataset and metric contracts.
 - [ ] **EML-08 - Qualify computational performance**: Measure peak memory, throughput, data movement, numerical accuracy and parallel scaling on available CPU, CUDA, ROCm and HPC resources.
 - [ ] **EML-09 - Release reproducible scientific experiments**: Provide model cards, reference configurations, data provenance, CLI and notebooks with explicitly documented validation limits.
+
+## Implementation checkpoints
+
+Complete these checkpoints within their parent tasks; keep the parent open until its acceptance checks are satisfied.
+
+- [ ] **EML-02.1 - Learn constituent noise and transient features**: Control training noise scenarios, stationarity and injected disturbances; report spectral reconstruction, sensitivity to shifts and anomaly false-alarm rates.
+- [ ] **EML-03.1 - Learn correlated seismic and Newtonian noise**: Construct synthetic network correlations with valid covariance; evaluate multichannel prediction, null-channel residuals and transfer across unseen site/configuration scenarios.
+- [ ] **EML-04.1 - Evaluate network signal detection**: Measure operating curves at fixed false-alarm levels on independent injections, with unequal noise and correlated-noise stress tests.
+- [ ] **EML-05.1 - Evaluate BBH/BNS parameter estimates**: Compare direct regression and probabilistic models with common data, truth and parameter bounds; measure bias, coverage and out-of-distribution behavior.
+- [ ] **EML-06.1 - Learn stochastic-background separation**: Test known astrophysical/cosmological mixtures and correlated noise using frequency- and channel-aware models. Report recovery, identifiability and uncertainty.
+- [ ] **EML-07.1 - Evaluate independent framework implementations**: Use matched dataset manifests and metrics across appropriate frameworks without enforcing identical model architectures.

@@ -4,6 +4,10 @@
 
 Public machine learning and deep learning experiments for Einstein Telescope gravitational-wave science.
 
+## Ownership and interface boundaries
+
+Own learning experiments for ET network data, using independently defined instrument/source/background simulations and GW-ML-DL evaluation contracts.
+
 ## Working on this repository
 
 - Keep domain responsibilities and interface contracts explicit.
@@ -12,6 +16,22 @@ Public machine learning and deep learning experiments for Einstein Telescope gra
 - For numerical changes, record reference comparisons and tolerances.
 - For optimization changes, compare elapsed time, peak memory and numerical agreement.
 - Keep dependency releases and contracts compatible with their documented versions.
+
+## Development sequence
+
+1. Select a task and checkpoint in [TODO.md](TODO.md); read its acceptance criteria in [DEV_PLAN.md](DEV_PLAN.md).
+2. Define input/output contracts, units, supported domain, failure states and the smallest independent fixture before implementing behavior.
+3. Keep optional backends independently installable. Compare scientifically meaningful outputs using an independently justified tolerance; record runtime and peak memory for performance changes.
+4. Extend tests for normal, boundary and invalid cases. Distinguish contract fixtures from physical reference results. Update the matching task only when evidence exists.
+
+## Domain priorities
+
+- EML-02.1: Learn constituent noise and transient features.
+- EML-03.1: Learn correlated seismic and Newtonian noise.
+- EML-04.1: Evaluate network signal detection.
+- EML-05.1: Evaluate BBH/BNS parameter estimates.
+- EML-06.1: Learn stochastic-background separation.
+- EML-07.1: Evaluate independent framework implementations.
 
 ## Checks
 

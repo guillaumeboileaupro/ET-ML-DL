@@ -78,3 +78,20 @@ Provide model cards, reference configurations, data provenance, CLI and notebook
 2. Implement the domain-specific functionality and compare against documented references.
 3. Integrate compatible dependency releases with contract tests.
 4. Qualify Linux distribution artifacts and document limitations.
+
+## Implementation sequence and acceptance
+
+Own learning experiments for ET network data, using independently defined instrument/source/background simulations and GW-ML-DL evaluation contracts.
+
+Start with contracts and independently runnable synthetic fixtures. Implement model families in isolation; integrate only compatible interfaces. Run scientific reference comparisons separately from software checks.
+
+| Checkpoint | Parent | Work | Acceptance evidence |
+| --- | --- | --- | --- |
+| EML-02.1 | EML-02 | Learn constituent noise and transient features | Control training noise scenarios, stationarity and injected disturbances; report spectral reconstruction, sensitivity to shifts and anomaly false-alarm rates. |
+| EML-03.1 | EML-03 | Learn correlated seismic and Newtonian noise | Construct synthetic network correlations with valid covariance; evaluate multichannel prediction, null-channel residuals and transfer across unseen site/configuration scenarios. |
+| EML-04.1 | EML-04 | Evaluate network signal detection | Measure operating curves at fixed false-alarm levels on independent injections, with unequal noise and correlated-noise stress tests. |
+| EML-05.1 | EML-05 | Evaluate BBH/BNS parameter estimates | Compare direct regression and probabilistic models with common data, truth and parameter bounds; measure bias, coverage and out-of-distribution behavior. |
+| EML-06.1 | EML-06 | Learn stochastic-background separation | Test known astrophysical/cosmological mixtures and correlated noise using frequency- and channel-aware models. Report recovery, identifiability and uncertainty. |
+| EML-07.1 | EML-07 | Evaluate independent framework implementations | Use matched dataset manifests and metrics across appropriate frameworks without enforcing identical model architectures. |
+
+Record the exact test command, input/model versions, expected quantities and tolerance rationale in the validation documentation. Mark a checkpoint complete only when its required evidence exists.
