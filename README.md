@@ -8,7 +8,7 @@ Reproducible ET datasets, framework-specific models, quantitative evaluation, un
 
 ## Development status
 
-The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
+An executable correlation experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent simulated triangular-network realizations, with a Gaussian gravitational-wave nuisance signal and an admissible equicorrelated noise covariance.
 
 ## Technology
 
@@ -30,7 +30,10 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 ## Development
 
 ```bash
-python3 scripts/check_specification.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-experiment.txt -e .
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.correlation_learning --seed 2026
 ```
 
 - [Requirements](SPECIFICATIONS.md)

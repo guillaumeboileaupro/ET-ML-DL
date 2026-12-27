@@ -1,0 +1,5 @@
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+gw-ml-dl @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@b84e8de5be19a0f0a6e38bfd3818def466548abc
+et-instrument @ git+https://github.com/guillaumeboileaupro/ET-Instrument.git@bb34a490d898f8609d9d2b96de15ba71c0ef8096

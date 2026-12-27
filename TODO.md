@@ -20,3 +20,7 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - [ ] **EML-05.1 - Evaluate BBH/BNS parameter estimates**: Compare direct regression and probabilistic models with common data, truth and parameter bounds; measure bias, coverage and out-of-distribution behavior.
 - [ ] **EML-06.1 - Learn stochastic-background separation**: Test known astrophysical/cosmological mixtures and correlated noise using frequency- and channel-aware models. Report recovery, identifiability and uncertainty.
 - [ ] **EML-07.1 - Evaluate independent framework implementations**: Use matched dataset manifests and metrics across appropriate frameworks without enforcing identical model architectures.
+
+## Current implementation evidence
+
+- EML-03.1: An executable correlation experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent simulated triangular-network realizations, with a Gaussian gravitational-wave nuisance signal and an admissible equicorrelated noise covariance. See [validation](docs/VALIDATION.md). Physical qualification, predictive calibration and independent framework comparisons remain open.

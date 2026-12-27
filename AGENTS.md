@@ -37,6 +37,7 @@ Own learning experiments for ET network data, using independently defined instru
 
 ```bash
 python3 scripts/check_specification.py
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 See [requirements](SPECIFICATIONS.md), [architecture](ARCHITECTURE.md) and [validation](docs/VALIDATION.md).

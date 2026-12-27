@@ -23,3 +23,18 @@ The scientific requirements and interface design are defined. Model implementati
 - EML-09: Provide model cards, reference configurations, data provenance, CLI and notebooks with explicitly documented validation limits.
 
 Scientific results and performance targets are not established by documentation or contract tests alone.
+
+## Executed scikit-learn experiment
+
+An executable correlation experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent simulated triangular-network realizations, with a Gaussian gravitational-wave nuisance signal and an admissible equicorrelated noise covariance.
+
+Seed 2026; 512 training, 128 validation and 128 held-out test realizations, generated with separate spawned random streams. Scaling is fitted on training inputs only. NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, Linux CPU, one BLAS/OpenMP thread. Test RMSE from the reference run:
+
+| Model | Correlation coefficient RMSE |
+| --- | ---: |
+| Ridge | 0.127734 |
+| MLP | 0.061692 |
+
+The optimizer reached its iteration limit in the MLP run; output reports the convergence warning. The measurements are specific to this generated dataset and seed, not proof of neural-model superiority. Automated tests train both models on smaller independent realizations and check finite errors.
+
+Equicorrelation is a controlled positive-definite covariance, not a measured seismic or Newtonian-noise model. Only normal-incidence Gaussian signal nuisance and stationary co-located geometry are included. No uncertainty calibration, distribution-shift validation, GPU benchmark, real-data qualification or independent PyTorch/JAX/TensorFlow models yet.
