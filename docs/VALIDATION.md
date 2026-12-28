@@ -37,4 +37,51 @@ Seed 2026; 512 training, 128 validation and 128 held-out test realizations, gene
 
 The optimizer reached its iteration limit in the MLP run; output reports the convergence warning. The measurements are specific to this generated dataset and seed, not proof of neural-model superiority. Automated tests train both models on smaller independent realizations and check finite errors.
 
-Equicorrelation is a controlled positive-definite covariance, not a measured seismic or Newtonian-noise model. Only normal-incidence Gaussian signal nuisance and stationary co-located geometry are included. No uncertainty calibration, distribution-shift validation, GPU benchmark, real-data qualification or independent PyTorch/JAX/TensorFlow models yet.
+Equicorrelation is a controlled positive-definite covariance, not a measured seismic or Newtonian-noise model. Only normal-incidence Gaussian signal nuisance and stationary co-located geometry are included. This first experiment has no uncertainty calibration, configuration-shift validation, GPU benchmark, real-data qualification or independent PyTorch/JAX/TensorFlow models.
+
+## Held-out network configurations (EML-03.1, partial)
+
+A second experiment, `network_transfer`, uses GW-Core one-sided
+spectral estimates and the ET-Instrument D12, D123, N basis to recover
+the latent correlation coefficient rho. Independent Gaussian noise
+has covariance D[(1-rho)I+rho11^T]D, with D independently specified
+and available as known calibration/noise scales to every estimator.
+The simulated signal is a stationary normal-incidence Gaussian tensor
+nuisance. Integrated rectangular-window CSDs yield sample covariance.
+The analytic benchmark estimates rho from the measured null variance
+V_N and known scales: (3 V_N - sum(d_i^2))/(2 sum_{i<j} d_i d_j).
+
+Seed 2026; 512 training, 128 validation, 128 independent test
+realizations on configurations (1,1,1), (0.8,1.2,1), (1.3,0.9,0.7);
+128 independent shifted realizations on configurations (0.5,1.8,1.1)
+and (2,0.6,1.4). Each observation has 256 real samples, 64 Hz,
+with rho uniform in [-0.35,0.8] and independent nuisance scale.
+The two ML representations contain the same covariance information
+in different bases, plus known noise scales. All model fitting and
+feature scaling use training data only. The analytic estimate is
+unclipped, as are the learned predictions.
+
+CPU reference results (NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0,
+one BLAS/OpenMP thread):
+
+| Estimator | Test rho RMSE | Shift rho RMSE | Shift null variance RMSE | Shift inadmissible fraction |
+| --- | ---: | ---: | ---: | ---: |
+| Analytic null | 0.067636 | 0.074178 | 0.217072 | 0 |
+| Detector basis Ridge | 0.067828 | 0.601175 | 1.909356 | 0.234375 |
+| Detector basis MLP | 0.064844 | 0.242369 | 0.736555 | 0.0390625 |
+| D12/D123/N Ridge | 0.064870 | 0.642565 | 2.043198 | 0.2734375 |
+| D12/D123/N MLP | 0.066212 | 0.239256 | 0.753599 | 0.0234375 |
+
+The detector-basis MLP reaches its iteration limit. Null variance
+RMSE is measured against the true noise-only null variance, in
+normalized squared-amplitude units. Neither learned regression nor
+the basis change alone is robust to the held-out scale configurations.
+The analytic estimator is substantially better in this controlled
+domain. This is a useful negative result, not a physical seismic or
+Newtonian model, site transfer demonstration, or demonstration of
+neural superiority. Physical site spectra, frequency-dependent
+correlations, nonstationarity, known-scale assumption removal and
+calibration remain open.
+
+Reproduce with
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.network_transfer --seed 2026`.

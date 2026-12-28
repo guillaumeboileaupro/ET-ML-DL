@@ -18,9 +18,9 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 
 | Repository | Integration role |
 | --- | --- |
-| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Planned required integration dependency |
+| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Spectral integration (schema 1) |
 | [GW-ML-DL](https://github.com/guillaumeboileaupro/GW-ML-DL) | Planned required integration dependency |
-| [ET-Instrument](https://github.com/guillaumeboileaupro/ET-Instrument) | Planned required integration dependency |
+| [ET-Instrument](https://github.com/guillaumeboileaupro/ET-Instrument) | Triangular network basis and covariance |
 | [ET-Source](https://github.com/guillaumeboileaupro/ET-Source) | Planned required integration dependency |
 | [ET-Cosmology](https://github.com/guillaumeboileaupro/ET-Cosmology) | Planned required integration dependency |
 | [GW-Compute](https://github.com/guillaumeboileaupro/GW-Compute) | Optional adapter or integration |
@@ -46,3 +46,15 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.correlatio
 ## Licence
 
 GPL-3.0-only. See [LICENSE](LICENSE).
+
+### Held-out noise configurations
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.network_transfer --seed 2026
+```
+
+This experiment compares Ridge and MLP in two ET channel bases against
+an analytic null-channel estimator, including unseen relative channel
+noise scales. It reports correlation and null variance RMSE, invalid
+correlation predictions and optimizer warnings. See [validation](docs/VALIDATION.md)
+for the reference results and limitations.

@@ -24,3 +24,9 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 ## Current implementation evidence
 
 - EML-03.1: An executable correlation experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent simulated triangular-network realizations, with a Gaussian gravitational-wave nuisance signal and an admissible equicorrelated noise covariance. See [validation](docs/VALIDATION.md). Physical qualification, predictive calibration and independent framework comparisons remain open.
+
+- EML-03.1: Added independent held-out noise scale configurations, shared
+  spectral and triangular channel contracts, Ridge/MLP baseline
+  comparisons and analytic null estimator. Transfer failures and
+  inadmissible predictions are quantified in [validation](docs/VALIDATION.md).
+  Physical site models and nonstationary tests remain open.
