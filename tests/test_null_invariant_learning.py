@@ -35,7 +35,7 @@ class NullInvariantTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
                          "synthetic training fixture is opt-in; not scientifically qualified")
     def test_actual_fit_and_shift(self):
-        result = evaluate(2026, (128, 32, 32, 32))
+        result = evaluate(2026, (128, 32, 32, 32), synthetic_fixture=True)
         for case in ("test", "shift", "shift_scale_bias"):
             for name in ("analytic_null", "residual_ridge", "residual_mlp"):
                 scores = result["cases"][case][name]

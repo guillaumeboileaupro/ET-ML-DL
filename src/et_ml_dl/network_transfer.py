@@ -109,8 +109,10 @@ def _scores(data: TransferDataset, predictions: np.ndarray) -> dict:
     }
 
 
-def evaluate(seed: int = 2026, counts: tuple[int, int, int, int] = (512, 128, 128, 128)) -> dict:
+def evaluate(seed: int = 2026, counts: tuple[int, int, int, int] = (512, 128, 128, 128), *, synthetic_fixture: bool = False) -> dict:
     """Fit on known scale configurations and evaluate independent shifted draws."""
+    if synthetic_fixture is not True:
+        raise ValueError("unqualified numerical fixture; explicit synthetic_fixture=True required")
     if len(counts) != 4:
         raise ValueError("expected train, validation, test and shift counts")
     streams = np.random.SeedSequence(seed).spawn(4)
@@ -155,7 +157,7 @@ def main():
     args = parser.parse_args()
     if not args.synthetic_fixture:
         parser.error("scientific training is blocked pending DATA_QUALIFICATION.md; use --synthetic-fixture only for numerical development")
-    print(json.dumps(evaluate(args.seed), indent=2, allow_nan=False))
+    print(json.dumps(evaluate(args.seed, synthetic_fixture=True), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ class NetworkTransferTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
                          "synthetic training fixture is opt-in; not scientifically qualified")
     def test_independent_trained_models_and_baseline(self):
-        result = evaluate(2026, (128, 32, 32, 32))
+        result = evaluate(2026, (128, 32, 32, 32), synthetic_fixture=True)
         self.assertEqual(len(result), 5)
         for name, scores in result.items():
             for split in ("test", "shift"):
