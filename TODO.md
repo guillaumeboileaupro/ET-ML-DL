@@ -41,3 +41,8 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - EML-03.1: Complex two-driver displacement-to-strain noise, unequal autos and a separately generated stochastic tensor-channel mixture now support full versus diagonal covariance prediction, null PSD residual evaluation, independent transfer shifts and marginal calibration. EML-06.1 remains open for physically normalized SGWB response, expanded populations and external calibration.
 
 - Scientific qualification reopened: the existing synthetic experiments establish numerical behavior only. See [data qualification](docs/DATA_QUALIFICATION.md). No scientific training until independently qualified data are available.
+
+## Observation and spectral qualification checkpoints
+
+- [ ] Ingest a short, qualified ET strain ensemble from a specific design curve and geometry; validate independent noise and normalized triangle null covariance before correlated noise, backgrounds or transients. Environmental velocity remains a separate auxiliary observable.
+- [ ] Compare classical estimators and independent framework-specific models on the same realization-group splits and uncertainty metrics; existing dimensionless covariance fixtures remain numerical only.
