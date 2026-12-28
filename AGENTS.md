@@ -33,6 +33,10 @@ Own learning experiments for ET network data, using independently defined instru
 - EML-06.1: Learn stochastic-background separation.
 - EML-07.1: Evaluate independent framework implementations.
 
+## Scientific input acceptance
+
+Use the [data qualification requirements](docs/DATA_QUALIFICATION.md) before scientific model training. Numerical fixtures must remain explicitly identified and opt-in; verified file identity and finite samples do not imply physical calibration or independent realizations. Keep scientific checkpoints open until the reference comparisons pass.
+
 ## Checks
 
 ```bash

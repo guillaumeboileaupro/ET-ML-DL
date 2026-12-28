@@ -9,3 +9,5 @@ Use the actual versioned ET curve and constituent detector observable. SGWB inje
 **Status: BLOCKED.** The analytic reference model is implemented, but no calibrated seismic campaign, ET curve comparison or physical network covariance is qualified. Explicit numerical fixture mode is not scientific training.
 
 The historical Python evaluation entry points now require the explicit keyword `synthetic_fixture=True` as well as the CLI opt-in. Default scientific evaluation does not run unqualified numerical mixtures.
+
+The [measured Homestake pilot record](https://github.com/guillaumeboileaupro/ET-Instrument/blob/main/docs/results/homestake_pilot_2015-04-15.json) contains four calibrated 100 Hz horizontal channels, 36 nonoverlapping 100-second segments and signed complex pair CSD. It covers one hour, not a full campaign or a three-interferometer covariance.
