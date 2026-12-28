@@ -46,3 +46,8 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - [ ] Ingest a short, qualified ET strain ensemble from a specific design curve and geometry; validate independent noise and normalized triangle null covariance before correlated noise, backgrounds or transients. Environmental velocity remains a separate auxiliary observable.
 - [ ] Compare classical estimators and independent framework-specific models on the same realization-group splits and uncertainty metrics; existing dimensionless covariance fixtures remain numerical only.
+
+## Next integrated scientific milestones (2026-12-29)
+
+- [ ] **EML-03.2 / EML-06.2**: Use the ET-Classical correlated-SGWB pilot only as an explicitly labeled numerical interface fixture. Compare full-covariance and diagonal classical targets on identical samples; require independent ET-Instrument site-coupling and geometry qualification before training scientific estimators.
+- [ ] **EML-06.3**: Include the exact SGWB/noise covariance degeneracy as an identifiability negative control. A learned model must not report tight recovery of an unidentifiable amplitude without an explicit prior/constraint; test coverage, conditional shift and held-out correlations.
