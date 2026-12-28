@@ -133,3 +133,32 @@ performance is established.
 
 Reproduce with
 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.null_invariant_learning --seed 2026`.
+
+## Complex covariance mixed-background experiment
+
+EML-03.1 / EML-06.1: 24 positive frequencies span 5-100 Hz. Unequal independent strain noise and two independent displacement fields with complex supplied transfer functions use ET-Instrument's covariance and triangular basis. The power-law astrophysical and double-break phase-transition shapes are taken from GW-Sources and GW-Cosmology; their observable powers are normalized to 3e-47 strain^2/Hz at 25 Hz and 4e-47 at 40 Hz, respectively. Signal power is equal in the two long-wavelength tensor channels, with zero N response. These levels and site couplings are synthetic and not a normalized ET overlap or sensitivity forecast. The shifted configuration changes both field couplings and relative phase.
+
+Common protocol: 512 training, 128 independent calibration, 128 test and 128 transfer-shift realizations, 48 independent proper complex draws per frequency, seed 2026, component multipliers independently uniform on [0.25, 2.5]. Calibrated 90% intervals are marginal split-conformal residual intervals; transfer coverage is not presumed. Fixed nominal whitening preserves relative complex cross powers. Full features include both quadratures; auto-only features discard them. Candidate models produce nonnegative combinations of PSD basis matrices; the baseline is bounded least squares in whitened feature space, not maximum Wishart likelihood.
+
+| Features | Evaluation | Method | Noise CSD RMSE | Signal CSD RMSE | Last-channel noise PSD RMSE |
+| --- | --- | --- | ---: | ---: | ---: |
+| full | test | bounded_ls | 0.0344 | 0.0192 | 0.0557 |
+| full | test | ridge | 0.0433 | 0.0230 | 0.0703 |
+| full | test | mlp | 0.0780 | 0.0392 | 0.1347 |
+| full | transfer_shift | bounded_ls | 0.3629 | 0.1077 | 0.3332 |
+| full | transfer_shift | ridge | 0.3756 | 0.1400 | 0.2488 |
+| full | transfer_shift | mlp | 0.3825 | 0.1469 | 0.3528 |
+| diagonal | test | bounded_ls | 0.0402 | 0.0212 | 0.0601 |
+| diagonal | test | ridge | 0.0416 | 0.0217 | 0.0633 |
+| diagonal | test | mlp | 0.0530 | 0.0317 | 0.0835 |
+| diagonal | transfer_shift | bounded_ls | 0.3818 | 0.1051 | 0.1804 |
+| diagonal | transfer_shift | ridge | 0.3830 | 0.1022 | 0.2365 |
+| diagonal | transfer_shift | mlp | 0.4038 | 0.1004 | 0.1775 |
+
+All RMSE columns are dimensionless powers normalized by the fixed nominal reference auto scales; last channel is T or N and is not assumed noise-free. Full details (all coefficient biases, RMSEs, marginal coverages, interval widths, clipping rates and convergence flags): [machine-readable results](results/correlated_background_seed2026.json).
+
+Full-feature condition number is 5.30 (rank 5), versus 7.92 for autos only. In the nominal test the full-feature bounded LS environmental-a coefficient RMSE is 0.130 versus 0.163 with autos alone. Under unseen transfer the full-feature RMSE rises to 1.250 and 90% marginal coverage falls from 0.883 to 0.055. Full-feature null noise PSD RMSE rises from 0.0557 to 0.3332. The nominal full-feature MLP converged but was less accurate than bounded LS; the diagonal MLP did not converge within 500 iterations. Shifted background errors and coverage degradation demonstrate that a nominally valid covariance model need not identify the signal under unknown couplings.
+
+Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.correlated_background --seed 2026`. Observed end-to-end subprocess wall time 4.793 s and peak RSS 157756 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
+
+The controlled synthetic correlation checkpoint has its numerical evidence. Site-specific seismic/Newtonian physics, nonstationarity, finite-arm and physically normalized SGWB response, broader populations and joint predictive calibration remain open.

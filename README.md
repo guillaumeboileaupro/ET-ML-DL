@@ -69,3 +69,7 @@ A dimensionless null moment provides the reference for Ridge and MLP
 residual corrections. Independent held-out scale configurations and a
 paired biased-scale-metadata stress test distinguish correlation recovery
 from reconstruction of the projected null variance.
+
+### Correlated background benchmark
+
+Run `python -m et_ml_dl.correlated_background --seed 2026` after installing the pinned experiment requirements. The benchmark compares five-component covariance mixtures in D12/D123/N, bounded least squares, Ridge and MLP, with full complex CSD versus auto-only ablations. The independent calibration and transfer-shift tests report component recovery, noise and signal covariance errors, null-channel residuals and marginal coverage. See [validation](docs/VALIDATION.md) and [full metrics](docs/results/correlated_background_seed2026.json).
