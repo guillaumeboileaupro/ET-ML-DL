@@ -85,3 +85,51 @@ calibration remain open.
 
 Reproduce with
 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.network_transfer --seed 2026`.
+
+## Physics-conditioned residual learning (EML-03.1, partial)
+
+`null_invariant_learning` uses the independent simulations in
+`network_transfer`. For the calibrated co-located triangle, write the
+expected null variance as q+k rho, with q=sum(d_i^2)/3 and
+k=2 sum_{i<j}(d_i d_j)/3 for positive reported channel noise scales.
+The dimensionless input features are the moment (V_N-q)/k, q/k and a
+plug-in finite-sample uncertainty sqrt(2/n)*V_N/k for n independent
+real Gaussian samples. They are invariant under a common amplitude
+gain and permutation of channel labels. Ridge and a two-hidden-layer
+MLP (16,8) learn residual corrections to the raw moment rather than
+relearning these scale factors from scratch. Fitting and normalization
+use only training observations. Raw predictions are evaluated separately;
+PSD-admissible predictions project rho to [-0.5,1]. This does not imply
+calibration or establish positive definiteness at the boundaries.
+
+Seed 2026, 768 training, 128 validation, 128 independent test
+realizations and 128 independent shifted realizations. Each has 256
+independent real samples. Train and shifted scale configurations are
+the same as in the previous benchmark. The paired scale-metadata stress
+case reuses the shifted observations and reports the true scales
+multiplied by (1.15,0.85,1.10). The observation and target truth are
+unchanged. This is noise-scale metadata bias, not strain calibration
+error or a new site simulation.
+
+CPU reference run, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0,
+one BLAS/OpenMP thread:
+
+| Estimator | Test rho RMSE | Shift rho RMSE | Biased scales rho RMSE | Biased scales implied null variance RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| Analytic moment | 0.06764 | 0.07418 | 0.15473 | 0.21707 |
+| Residual Ridge | 0.06761 | 0.07405 | 0.16263 | 0.21522 |
+| Residual MLP | 0.06223 | 0.07629 | 0.16932 | 0.21762 |
+
+No convergence warnings or raw inadmissible predictions in these
+cases. The residual MLP modestly improves the in-distribution RMSE
+but not the held-out scale configurations or biased reported scales.
+Near-agreement of the implied null variance despite a substantially
+incorrect rho highlights the degeneracy between noise scale metadata
+and correlation. The measured null variance alone cannot resolve it.
+The simulator uses known scale configurations, stationary Gaussian
+noise and the co-located tensor null; no physical seismic spectra,
+independent scale inference, nonstationarity, coverage or real-data
+performance is established.
+
+Reproduce with
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.null_invariant_learning --seed 2026`.

@@ -30,3 +30,10 @@ Complete these checkpoints within their parent tasks; keep the parent open until
   comparisons and analytic null estimator. Transfer failures and
   inadmissible predictions are quantified in [validation](docs/VALIDATION.md).
   Physical site models and nonstationary tests remain open.
+
+- EML-03.1 (partial): Added dimensionless null-moment features invariant
+  to common gain and channel permutation, PSD-admissible correlation
+  predictions, Ridge/MLP residual learning and independent scale-shift
+  evaluation. A paired reported-scale bias test distinguishes latent
+  rho error from projected null variance agreement. Physical site noise
+  and nonstationarity remain open.

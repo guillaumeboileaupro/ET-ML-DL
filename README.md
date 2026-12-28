@@ -58,3 +58,14 @@ an analytic null-channel estimator, including unseen relative channel
 noise scales. It reports correlation and null variance RMSE, invalid
 correlation predictions and optimizer warnings. See [validation](docs/VALIDATION.md)
 for the reference results and limitations.
+
+### Physics-conditioned correlation learning
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.null_invariant_learning --seed 2026
+```
+
+A dimensionless null moment provides the reference for Ridge and MLP
+residual corrections. Independent held-out scale configurations and a
+paired biased-scale-metadata stress test distinguish correlation recovery
+from reconstruction of the projected null variance.
