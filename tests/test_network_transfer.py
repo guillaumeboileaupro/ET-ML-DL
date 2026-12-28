@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
+import os
 import unittest
 
 import numpy as np
@@ -32,6 +33,8 @@ class NetworkTransferTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             simulate(5, np.random.SeedSequence(1), ((1., 0., 1.),))
 
+    @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
+                         "synthetic training fixture is opt-in; not scientifically qualified")
     def test_independent_trained_models_and_baseline(self):
         result = evaluate(2026, (128, 32, 32, 32))
         self.assertEqual(len(result), 5)

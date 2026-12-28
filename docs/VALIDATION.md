@@ -1,5 +1,7 @@
 # Validation
 
+**Data qualification:** previous experiments are numerical synthetic fixtures, not scientific validation or calibrated detector data. Scientific training is blocked until [data qualification](DATA_QUALIFICATION.md) is satisfied. Synthetic training commands require explicit opt-in.
+
 The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
 
 | Qualification | Evidence |
@@ -84,7 +86,7 @@ correlations, nonstationarity, known-scale assumption removal and
 calibration remain open.
 
 Reproduce with
-`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.network_transfer --seed 2026`.
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.network_transfer --synthetic-fixture --seed 2026`.
 
 ## Physics-conditioned residual learning (EML-03.1, partial)
 
@@ -132,7 +134,7 @@ independent scale inference, nonstationarity, coverage or real-data
 performance is established.
 
 Reproduce with
-`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.null_invariant_learning --seed 2026`.
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.null_invariant_learning --synthetic-fixture --seed 2026`.
 
 ## Complex covariance mixed-background experiment
 
@@ -159,6 +161,6 @@ All RMSE columns are dimensionless powers normalized by the fixed nominal refere
 
 Full-feature condition number is 5.30 (rank 5), versus 7.92 for autos only. In the nominal test the full-feature bounded LS environmental-a coefficient RMSE is 0.130 versus 0.163 with autos alone. Under unseen transfer the full-feature RMSE rises to 1.250 and 90% marginal coverage falls from 0.883 to 0.055. Full-feature null noise PSD RMSE rises from 0.0557 to 0.3332. The nominal full-feature MLP converged but was less accurate than bounded LS; the diagonal MLP did not converge within 500 iterations. Shifted background errors and coverage degradation demonstrate that a nominally valid covariance model need not identify the signal under unknown couplings.
 
-Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.correlated_background --seed 2026`. Observed end-to-end subprocess wall time 4.793 s and peak RSS 157756 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
+Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.correlated_background --synthetic-fixture --seed 2026`. Observed end-to-end subprocess wall time 4.793 s and peak RSS 157756 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
 
-The controlled synthetic correlation checkpoint has its numerical evidence. Site-specific seismic/Newtonian physics, nonstationarity, finite-arm and physically normalized SGWB response, broader populations and joint predictive calibration remain open.
+The controlled synthetic comparison is numerical evidence only; the scientific checkpoint remains open. Site-specific seismic/Newtonian physics, nonstationarity, finite-arm and physically normalized SGWB response, broader populations and joint predictive calibration remain open.

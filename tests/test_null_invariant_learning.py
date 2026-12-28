@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
+import os
 import unittest
 
 import numpy as np
@@ -31,6 +32,8 @@ class NullInvariantTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             invariant_null_features(np.array([-1.]), np.ones((1, 3)), 256)
 
+    @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
+                         "synthetic training fixture is opt-in; not scientifically qualified")
     def test_actual_fit_and_shift(self):
         result = evaluate(2026, (128, 32, 32, 32))
         for case in ("test", "shift", "shift_scale_bias"):

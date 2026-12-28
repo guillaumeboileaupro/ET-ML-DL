@@ -15,7 +15,7 @@
 Complete these checkpoints within their parent tasks; keep the parent open until its acceptance checks are satisfied.
 
 - [ ] **EML-02.1 - Learn constituent noise and transient features**: Control training noise scenarios, stationarity and injected disturbances; report spectral reconstruction, sensitivity to shifts and anomaly false-alarm rates.
-- [x] **EML-03.1 - Learn correlated seismic and Newtonian noise**: Construct synthetic network correlations with valid covariance; evaluate multichannel prediction, null-channel residuals and transfer across unseen site/configuration scenarios.
+- [ ] **EML-03.1 - Learn correlated seismic and Newtonian noise**: Construct synthetic network correlations with valid covariance; evaluate multichannel prediction, null-channel residuals and transfer across unseen site/configuration scenarios.
 - [ ] **EML-04.1 - Evaluate network signal detection**: Measure operating curves at fixed false-alarm levels on independent injections, with unequal noise and correlated-noise stress tests.
 - [ ] **EML-05.1 - Evaluate BBH/BNS parameter estimates**: Compare direct regression and probabilistic models with common data, truth and parameter bounds; measure bias, coverage and out-of-distribution behavior.
 - [ ] **EML-06.1 - Learn stochastic-background separation**: Test known astrophysical/cosmological mixtures and correlated noise using frequency- and channel-aware models. Report recovery, identifiability and uncertainty.
@@ -39,3 +39,5 @@ Complete these checkpoints within their parent tasks; keep the parent open until
   and nonstationarity remain open.
 
 - EML-03.1: Complex two-driver displacement-to-strain noise, unequal autos and a separately generated stochastic tensor-channel mixture now support full versus diagonal covariance prediction, null PSD residual evaluation, independent transfer shifts and marginal calibration. EML-06.1 remains open for physically normalized SGWB response, expanded populations and external calibration.
+
+- Scientific qualification reopened: the existing synthetic experiments establish numerical behavior only. See [data qualification](docs/DATA_QUALIFICATION.md). No scientific training until independently qualified data are available.

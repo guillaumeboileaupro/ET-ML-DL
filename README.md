@@ -1,5 +1,7 @@
 # ET-ML-DL
 
+**Data qualification:** previous experiments are numerical synthetic fixtures, not scientific validation or calibrated detector data. Scientific training is blocked until [data qualification](docs/DATA_QUALIFICATION.md) is satisfied. Synthetic training commands require explicit opt-in.
+
 Public machine learning and deep learning experiments for Einstein Telescope gravitational-wave science.
 
 ## Scope
@@ -33,7 +35,7 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-experiment.txt -e .
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.correlation_learning --seed 2026
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.correlation_learning --synthetic-fixture --seed 2026
 ```
 
 - [Requirements](SPECIFICATIONS.md)
@@ -50,7 +52,7 @@ GPL-3.0-only. See [LICENSE](LICENSE).
 ### Held-out noise configurations
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.network_transfer --seed 2026
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.network_transfer --synthetic-fixture --seed 2026
 ```
 
 This experiment compares Ridge and MLP in two ET channel bases against
@@ -62,7 +64,7 @@ for the reference results and limitations.
 ### Physics-conditioned correlation learning
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.null_invariant_learning --seed 2026
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.null_invariant_learning --synthetic-fixture --seed 2026
 ```
 
 A dimensionless null moment provides the reference for Ridge and MLP
@@ -72,4 +74,4 @@ from reconstruction of the projected null variance.
 
 ### Correlated background benchmark
 
-Run `python -m et_ml_dl.correlated_background --seed 2026` after installing the pinned experiment requirements. The benchmark compares five-component covariance mixtures in D12/D123/N, bounded least squares, Ridge and MLP, with full complex CSD versus auto-only ablations. The independent calibration and transfer-shift tests report component recovery, noise and signal covariance errors, null-channel residuals and marginal coverage. See [validation](docs/VALIDATION.md) and [full metrics](docs/results/correlated_background_seed2026.json).
+Run `python -m et_ml_dl.correlated_background --synthetic-fixture --seed 2026` after installing the pinned experiment requirements. The benchmark compares five-component covariance mixtures in D12/D123/N, bounded least squares, Ridge and MLP, with full complex CSD versus auto-only ablations. The independent calibration and transfer-shift tests report component recovery, noise and signal covariance errors, null-channel residuals and marginal coverage. See [validation](docs/VALIDATION.md) and [full metrics](docs/results/correlated_background_seed2026.json).
