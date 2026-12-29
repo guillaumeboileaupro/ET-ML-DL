@@ -14,7 +14,9 @@ An executable correlation experiment compares Ridge and a two-hidden-layer (32, 
 
 ## Technology
 
-Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapters; optional native kernels. Linux is the target platform. Releases are distributed through GitHub Releases and applicable Python and Conda package channels.
+Rust-first production on Linux; independent C++20 scientific and CUDA/ROCm backends where justified. Python is a reference, notebook/CLI interface or framework-specific adapter, not the sole production engine. PyO3 binds Rust and pybind11 binds C++; common versioned data contracts, parallel CPU and distributed Slurm/HTCondor task design are required from the start. No unconditional CUDA dependency or silent backend fallback.
+
+Retain framework-specific training and experiments in Python; use native Rust/C++ ET covariance, network projection and feature kernels for production; maintain independent signal/noise and null-invariance checks.
 
 ## Dependencies
 

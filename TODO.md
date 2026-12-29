@@ -51,3 +51,8 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - [ ] **EML-03.2 / EML-06.2**: Use the ET-Classical correlated-SGWB pilot only as an explicitly labeled numerical interface fixture. Compare full-covariance and diagonal classical targets on identical samples; require independent ET-Instrument site-coupling and geometry qualification before training scientific estimators.
 - [ ] **EML-06.3**: Include the exact SGWB/noise covariance degeneracy as an identifiability negative control. A learned model must not report tight recovery of an unidentifiable amplitude without an explicit prior/constraint; test coverage, conditional shift and held-out correlations.
+
+## Native-first architecture correction
+
+- [ ] **Native production gate**: Retain framework-specific training and experiments in Python; use native Rust/C++ ET covariance, network projection and feature kernels for production; maintain independent signal/noise and null-invariance checks. Record owned native API, shared data schema, independent scientific parity, Linux build, parallel CPU and bounded-memory measurements. Qualify CUDA/ROCm and distributed execution by workload; do not close this gate on documentation or Python-only tests.
+- [ ] **Constants and configuration gate**: Audit all physical literals and consume versioned GW-Constants where applicable; retain explicit configuration, reference fixtures and historical parameter sets; test unit and binary64 parity.

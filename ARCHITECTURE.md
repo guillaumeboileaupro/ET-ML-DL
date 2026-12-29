@@ -42,7 +42,9 @@ flowchart TD
 
 ## Execution
 
-Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapters; optional native kernels. CPU execution is the reference path when applicable. Accelerator and distributed execution are tested independently when implemented. Lightweight fixtures support independent development and avoid unnecessary runtime coupling.
+Rust-first production on Linux; independent C++20 scientific and CUDA/ROCm backends where justified. Python is a reference, notebook/CLI interface or framework-specific adapter, not the sole production engine. PyO3 binds Rust and pybind11 binds C++; common versioned data contracts, parallel CPU and distributed Slurm/HTCondor task design are required from the start. No unconditional CUDA dependency or silent backend fallback.
+
+Retain framework-specific training and experiments in Python; use native Rust/C++ ET covariance, network projection and feature kernels for production; maintain independent signal/noise and null-invariance checks.
 
 ## Versioning
 
@@ -50,3 +52,8 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 - Version constraints and schema compatibility tests before adding runtime dependencies.
 - Native bindings are optional until their platform builds and numerical checks pass.
 - No circular dependency between implementation packages.
+
+
+## Shared physical constants
+
+Consume [GW-Constants](https://github.com/guillaumeboileaupro/GW-Constants) at a pinned compatible catalog version when physical or detector reference values are needed. Do not introduce local duplicates. Keep explicit model parameters, actual orbits, and historical reproduction fixtures distinct from the universal catalog.
