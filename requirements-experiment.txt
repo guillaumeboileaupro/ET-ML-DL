@@ -1,7 +1,7 @@
 numpy==2.3.5
 scipy==1.17.0
 scikit-learn==1.8.0
-gw-ml-dl[sklearn-covariance] @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@36cc51d73112e5b6500847cd9d1454c08860d4ec
+gw-ml-dl[sklearn-covariance] @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@3d19a7f70d9780fe4019e7e6743a1c6c340a8b25
 et-instrument[spectral] @ git+https://github.com/guillaumeboileaupro/ET-Instrument.git@ba8cce8e6509651a1af8b9c65951f7f1b86b5a4d
 gw-core[spectral] @ git+https://github.com/guillaumeboileaupro/GW-Core.git@7779e76c5e422eb1db2c4b0a4665f3d8ed2e3bcc
 gw-cosmology @ git+https://github.com/guillaumeboileaupro/GW-Cosmology.git@58bbe861251a74d7d65f0d8ec0d65da69d77aa4d
