@@ -1,0 +1,227 @@
+{
+  "qualification": "numerical fixture",
+  "seed": 2026,
+  "counts": [
+    2000,
+    2000,
+    1000
+  ],
+  "samples": 2048,
+  "snr_edges": [
+    4.0,
+    6.0,
+    8.0,
+    11.0,
+    15.0,
+    20.0
+  ],
+  "false_alarm_fraction": 0.01,
+  "reference_checks": {
+    "mean_psd_bias_standard_errors": {
+      "value": 2.238598172124746,
+      "limit": 5.0,
+      "passed": true
+    },
+    "bank_largest_snr_loss": {
+      "value": 0.0402017988813812,
+      "limit": 0.1,
+      "passed": true
+    },
+    "bank_snr_excess": {
+      "value": -4.712355790714717e-05,
+      "limit": 0.001,
+      "passed": true
+    },
+    "matched_filter_false_alarm_standard_errors": {
+      "value": 1.2712834523274563,
+      "limit": 5.0,
+      "passed": true
+    }
+  },
+  "noise_spectrum": {
+    "mean": {
+      "psd_rmse_dex": {
+        "stationary_noise": 0.05704000485496566,
+        "stationary_disturbed": 0.09580837793017066
+      }
+    },
+    "median": {
+      "psd_rmse_dex": {
+        "stationary_noise": 0.08062180469949337,
+        "stationary_disturbed": 0.08029556478656397
+      }
+    },
+    "ridge": {
+      "psd_rmse_dex": {
+        "stationary_noise": 0.02634851955875131,
+        "stationary_disturbed": 0.02688922700110698
+      },
+      "convergence_warning": false
+    },
+    "mlp": {
+      "psd_rmse_dex": {
+        "stationary_noise": 0.023705425232452473,
+        "stationary_disturbed": 0.02426089167192482
+      },
+      "convergence_warning": true
+    }
+  },
+  "detection": {
+    "matched_filter_known_psd": {
+      "stationary": {
+        "false_alarm_fraction": 0.006,
+        "efficiency": [
+          0.44360902255639095,
+          0.9565217391304348,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "drifting": {
+        "false_alarm_fraction": 0.2505,
+        "efficiency": [
+          0.6274509803921569,
+          0.9154929577464789,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "matched_filter_median_psd": {
+      "stationary": {
+        "false_alarm_fraction": 0.011,
+        "efficiency": [
+          0.3233082706766917,
+          0.8869565217391304,
+          0.995,
+          1.0,
+          1.0
+        ]
+      },
+      "drifting": {
+        "false_alarm_fraction": 0.234,
+        "efficiency": [
+          0.5882352941176471,
+          0.8873239436619719,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "loudest_tile": {
+      "stationary": {
+        "false_alarm_fraction": 0.0085,
+        "efficiency": [
+          0.13533834586466165,
+          0.5130434782608696,
+          0.865,
+          0.9955156950672646,
+          1.0
+        ]
+      },
+      "drifting": {
+        "false_alarm_fraction": 0.155,
+        "efficiency": [
+          0.37254901960784315,
+          0.5704225352112676,
+          0.9180327868852459,
+          0.9960159362549801,
+          0.9968944099378882
+        ]
+      }
+    },
+    "pca_residual": {
+      "stationary": {
+        "false_alarm_fraction": 0.0105,
+        "efficiency": [
+          0.0,
+          0.008695652173913044,
+          0.015,
+          0.026905829596412557,
+          0.0668693009118541
+        ]
+      },
+      "drifting": {
+        "false_alarm_fraction": 0.195,
+        "efficiency": [
+          0.18627450980392157,
+          0.23943661971830985,
+          0.2786885245901639,
+          0.3346613545816733,
+          0.3385093167701863
+        ]
+      }
+    },
+    "isolation_forest": {
+      "stationary": {
+        "false_alarm_fraction": 0.015,
+        "efficiency": [
+          0.03007518796992481,
+          0.02608695652173913,
+          0.075,
+          0.11210762331838565,
+          0.25227963525835867
+        ]
+      },
+      "drifting": {
+        "false_alarm_fraction": 0.5685,
+        "efficiency": [
+          0.6568627450980392,
+          0.6971830985915493,
+          0.7540983606557377,
+          0.8087649402390438,
+          0.8385093167701864
+        ]
+      }
+    },
+    "logistic_tiles": {
+      "convergence_warning": false,
+      "stationary": {
+        "false_alarm_fraction": 0.0085,
+        "efficiency": [
+          0.007518796992481203,
+          0.0,
+          0.005,
+          0.02242152466367713,
+          0.0
+        ]
+      },
+      "drifting": {
+        "false_alarm_fraction": 0.0165,
+        "efficiency": [
+          0.0196078431372549,
+          0.04929577464788732,
+          0.03278688524590164,
+          0.027888446215139442,
+          0.018633540372670808
+        ]
+      }
+    },
+    "mlp_ordered_tiles": {
+      "convergence_warning": true,
+      "stationary": {
+        "false_alarm_fraction": 0.0075,
+        "efficiency": [
+          0.13533834586466165,
+          0.5043478260869565,
+          0.85,
+          0.9955156950672646,
+          0.9969604863221885
+        ]
+      },
+      "drifting": {
+        "false_alarm_fraction": 0.098,
+        "efficiency": [
+          0.29411764705882354,
+          0.5492957746478874,
+          0.8852459016393442,
+          0.9920318725099602,
+          0.9968944099378882
+        ]
+      }
+    }
+  }
+}

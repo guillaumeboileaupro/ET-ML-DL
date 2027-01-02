@@ -78,3 +78,15 @@ from reconstruction of the projected null variance.
 ### Correlated background benchmark
 
 Run `python -m et_ml_dl.correlated_background --synthetic-fixture --seed 2026` after installing the pinned experiment requirements. The benchmark compares five-component covariance mixtures in D12/D123/N, bounded least squares, Ridge and MLP, with full complex CSD versus auto-only ablations. The independent calibration and transfer-shift tests report component recovery, noise and signal covariance errors, null-channel residuals and marginal coverage. See [validation](docs/VALIDATION.md) and [full metrics](docs/results/correlated_background_seed2026.json).
+
+### Learned estimators against classical references
+
+Two opt-in experiments on short disturbances and on inspirals in the triangle:
+
+```bash
+for name in transient_learning signal_learning; do
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m et_ml_dl.$name --synthetic-fixture --seed 2026
+done
+```
+
+Each one prints its results and exits with status 1 if its classical reference fails a check. In short, trained detectors stay behind matched filtering and lose control of false alarms when the noise changes. See [validation](docs/VALIDATION.md#learned-estimators-against-classical-references).
