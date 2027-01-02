@@ -72,6 +72,8 @@ This also trains the existing ridge and neural-network models on the same split 
 | `correlated_background.mixture(shifted=)` | Nominal or shifted component CSDs |
 | `correlated_background.evaluate(seed, counts, averages, synthetic_fixture=True)` | Bounded least squares, ridge and neural network on full and diagonal features, with calibration and shift metrics |
 | `correlation_learning.evaluate`, `network_transfer.evaluate`, `null_invariant_learning.evaluate` | Correlation, transfer and null-channel fixtures; same opt-in |
+| `transient_learning.evaluate`, `signal_learning.evaluate` | Trained models against a classical reference, with reference checks ([validation](VALIDATION.md#learned-estimators-against-classical-references)); same opt-in |
+| `transient_learning.matched_filter`, `signal_learning.search` | The references alone; they train nothing and need no opt-in |
 | `gw_ml_dl.splits.SplitManifest` | Group-aware split; rejects a realization, catalogue or universe shared between partitions |
 
 Every `evaluate` function raises `ValueError` unless `synthetic_fixture=True` is given, and every command line requires `--synthetic-fixture`. There is no automatic fallback to synthetic data.

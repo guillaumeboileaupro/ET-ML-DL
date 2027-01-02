@@ -164,3 +164,63 @@ Full-feature condition number is 5.30 (rank 5), versus 7.92 for autos only. In t
 Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m et_ml_dl.correlated_background --synthetic-fixture --seed 2026`. Observed end-to-end subprocess wall time 4.793 s and peak RSS 157756 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
 
 The controlled synthetic comparison is numerical evidence only; the scientific checkpoint remains open. Site-specific seismic/Newtonian physics, nonstationarity, finite-arm and physically normalized SGWB response, broader populations and joint predictive calibration remain open.
+
+## Learned estimators against classical references
+
+Two opt-in experiments compare trained models with a classical method whose behaviour is known. Each one trains, calibrates and tests on independent realizations. Detection thresholds are set on separate noise, for 1 % of false alarms. Network penalties are chosen by cross-validation inside the training data. The `reference_checks` of each result have limits set in advance; the scores of trained models have none.
+
+All reference checks pass with seeds 2026, 1 and 2. Values below are for seed 2026. Full results: [disturbances](results/transient_learning_seed2026.json), [inspirals](results/signal_learning_seed2026.json).
+
+### Noise spectrum and short disturbances (EML-02.1)
+
+`et_ml_dl.transient_learning`, 3 min and 1.2 GB. One channel of coloured Gaussian noise with an invented two-parameter shape, and sine-Gaussian disturbances.
+
+| Estimate of the noise spectrum | Error, noise only [dex] | Error, with a disturbance [dex] |
+| --- | --- | --- |
+| Mean of the periodograms | 0.057 | 0.096 |
+| Median of the periodograms | 0.081 | 0.080 |
+| Ridge on mean and median | 0.026 | 0.027 |
+| Network on mean and median | 0.024 | 0.024 |
+
+The trained models gain by learning the smooth two-parameter family; a real spectrum with lines would not belong to it.
+
+| Detected, by SNR | 4–6 | 6–8 | 8–11 | 11–15 | 15–20 | False alarms when the noise drifts |
+| --- | --- | --- | --- | --- | --- | --- |
+| Matched filter, known spectrum | 44 % | 96 % | 100 % | 100 % | 100 % | 25 % |
+| Matched filter, median spectrum | 32 % | 89 % | 100 % | 100 % | 100 % | 23 % |
+| Loudest spectrogram tile | 14 % | 51 % | 87 % | 100 % | 100 % | 16 % |
+| Network on the 64 loudest tiles | 14 % | 50 % | 85 % | 100 % | 100 % | 10 % |
+| Isolation forest on the same tiles | 3 % | 3 % | 8 % | 11 % | 25 % | 57 % |
+| PCA residual | 0 % | 1 % | 2 % | 3 % | 7 % | 20 % |
+
+- **No useful detector controls its false alarms** when the noise amplitude drifts by up to a factor of two inside a segment. The value of the network depends strongly on the run: 10, 41 and 25 % for the three seeds. The matched filters stay between 23 and 29 %.
+- The anomaly detectors, which never see a disturbance in training, are far weaker than the loudest tile. Logistic regression on all tiles detects nothing, because a disturbance can occur at any time.
+
+### Inspirals in the triangle (EML-04.1, EML-05.1)
+
+`et_ml_dl.signal_learning`, 8 min and 1.3 GB. Leading-order inspirals, chirp mass 26 to 45 solar masses, in the co-located triangle with an invented noise shape. The reference is a template search over mass and time, maximized over both complex amplitudes. Above SNR 11 its mass errors agree with the Cramér-Rao limit. The phase is checked against the frequency evolution of GW-Sources.
+
+| SNR | 4–6 | 6–8 | 8–11 | 11–15 | 15–20 |
+| --- | --- | --- | --- | --- | --- |
+| Detected, template search | 37 % | 97 % | 100 % | 100 % | 100 % |
+| Detected, network on template outputs | 33 % | 87 % | 99 % | 100 % | 100 % |
+| Detected, network on a time-frequency map | 7 % | 23 % | 52 % | 90 % | 99 % |
+| Median error of ln(chirp mass), search | 0.010 | 0.004 | 0.002 | 0.002 | 0.001 |
+| Same, network on template outputs | 0.060 | 0.028 | 0.015 | 0.009 | 0.006 |
+| Same, network on the map | 0.13 | 0.10 | 0.10 | 0.08 | 0.07 |
+| Same, constant prediction | 0.14 | 0.13 | 0.13 | 0.15 | 0.14 |
+
+The map gives almost no mass information below SNR 11: its error is close to that of a constant.
+
+Noise that differs from the training assumption:
+
+| False alarms (1 % intended) and detections at SNR 8–11 | Equal noise | Amplitudes 0.6, 1, 1.6 | Correlation 0.6 |
+| --- | --- | --- | --- |
+| Search that assumes equal noise | 1.2 %, 100 % | 65 %, 100 % | 0 %, 68 % |
+| Search with the true covariance | 1.2 %, 100 % | 0.9 %, 100 % | 0.9 %, 100 % |
+| Network on template outputs | 1.2 %, 99 % | 72 %, 99 % | 0 %, 58 % |
+| Network on the map | 1.0 %, 52 % | 53 %, 90 % | 0 %, 0 % |
+
+A common positive correlation lowers the noise of the two signal channels, so a fixed threshold becomes too strict. Only the search with the right covariance keeps its false alarms and its efficiency. With correlated noise the efficiency of the network on template outputs varies from 24 to 58 % between seeds.
+
+Limits: invented noise shapes, amplitudes scaled to an SNR, no merger, spin or Earth rotation, one signal at a time. These numbers say nothing about the sensitivity of the Einstein Telescope.

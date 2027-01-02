@@ -40,6 +40,10 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - EML-03.1: Complex two-driver displacement-to-strain noise, unequal autos and a separately generated stochastic tensor-channel mixture now support full versus diagonal covariance prediction, null PSD residual evaluation, independent transfer shifts and marginal calibration. EML-06.1 remains open for physically normalized SGWB response, expanded populations and external calibration.
 
+- Numerical fixtures with classical references, see [validation](docs/VALIDATION.md#learned-estimators-against-classical-references):
+  - EML-02.1: `transient_learning`, noise spectrum and sine-Gaussian disturbances against a matched filter, with drifting noise. Open: constituent noise, measured disturbances, control of false alarms in drifting noise.
+  - EML-04.1 / EML-05.1: `signal_learning`, inspirals in the triangle against a template search, with unequal and correlated noise. Open: neutron star binaries, full waveforms, Earth rotation, full parameter inference.
+
 - Scientific qualification reopened: the existing synthetic experiments establish numerical behavior only. See [data qualification](docs/DATA_QUALIFICATION.md). No scientific training until independently qualified data are available.
 
 ## Observation and spectral qualification checkpoints
